@@ -1,0 +1,485 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_rescue" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:collaboration id="Collaboration_1">
+    <bpmn:participant id="Participant_1" name="Образовательная организация МЧС России" processRef="Process_1" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_1" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_1">
+      <bpmn:lane id="Lane_instr" name="Инструктор">
+        <bpmn:flowNodeRef>T_check</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_dop</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_instr</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_task</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_time</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_safe</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_stop</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_merge_debrief</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_debr</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_norm</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_mark</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_jour</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_off</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_off</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_train" name="Обучаемые (звено ГДЗС)">
+        <bpmn:flowNodeRef>GW_merge_run</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_run</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_tech" name="Техник полигона">
+        <bpmn:flowNodeRef>Start_1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_prepare</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_reset</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_reset_final</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_meth" name="Методист">
+        <bpmn:flowNodeRef>T_doc</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_ok</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start_1" name="Наступило время занятия, учебная группа прибыла на полигон">
+      <bpmn:outgoing>F_00</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="T_check" name="Проверить явку и действующий допуск">
+      <bpmn:incoming>F_01</bpmn:incoming>
+      <bpmn:outgoing>F_02</bpmn:outgoing>
+      <bpmn:property id="Prop_A_01" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="A_01">
+        <bpmn:sourceRef>DOR_list</bpmn:sourceRef>
+        <bpmn:targetRef>Prop_A_01</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="GW_dop" name="Допуск действителен?" gatewayDirection="Diverging">
+      <bpmn:incoming>F_02</bpmn:incoming>
+      <bpmn:outgoing>F_04</bpmn:outgoing>
+      <bpmn:outgoing>F_03</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_instr" name="Провести инструктаж по требованиям безопасности">
+      <bpmn:incoming>F_03</bpmn:incoming>
+      <bpmn:outgoing>F_06</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="A_02">
+        <bpmn:targetRef>DOR_brief</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:task id="T_task" name="Объявить учебную задачу">
+      <bpmn:documentation>Инструктор объявляет учебную задачу, показывает приём, называет норматив времени и критерии оценки.</bpmn:documentation>
+      <bpmn:incoming>F_06</bpmn:incoming>
+      <bpmn:outgoing>F_07</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="A_03">
+        <bpmn:targetRef>DOR_scen</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:task id="T_run" name="Отработать приём в составе звена">
+      <bpmn:documentation>Обучаемые отрабатывают приём в составе звена; остальные наблюдают и ожидают очереди.</bpmn:documentation>
+      <bpmn:incoming>F_20</bpmn:incoming>
+      <bpmn:outgoing>F_08</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="T_time" name="Засечь время и зафиксировать ошибки">
+      <bpmn:documentation>Инструктор засекает время и фиксирует ошибки при выполнении приёма.</bpmn:documentation>
+      <bpmn:incoming>F_08</bpmn:incoming>
+      <bpmn:outgoing>F_09</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="A_04">
+        <bpmn:targetRef>DOR_prot</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="GW_safe" name="Требования безопасности нарушены?" gatewayDirection="Diverging">
+      <bpmn:incoming>F_09</bpmn:incoming>
+      <bpmn:outgoing>F_12</bpmn:outgoing>
+      <bpmn:outgoing>F_10</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_stop" name="Прекратить выполнение приёма">
+      <bpmn:incoming>F_10</bpmn:incoming>
+      <bpmn:outgoing>F_11</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="T_debr" name="Провести разбор ошибок">
+      <bpmn:incoming>F_21</bpmn:incoming>
+      <bpmn:outgoing>F_13</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="GW_norm" name="Требуется повторить приём?" gatewayDirection="Diverging">
+      <bpmn:incoming>F_13</bpmn:incoming>
+      <bpmn:outgoing>F_16</bpmn:outgoing>
+      <bpmn:outgoing>F_14</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_reset" name="Привести участок в исходное состояние">
+      <bpmn:documentation>Восстановление участка между подходами перед повторным выполнением приёма.</bpmn:documentation>
+      <bpmn:incoming>F_14</bpmn:incoming>
+      <bpmn:outgoing>F_15</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="T_mark" name="Выставить оценку за выполнение норматива">
+      <bpmn:documentation>Инструктор выставляет оценку за выполнение норматива каждому обучаемому.</bpmn:documentation>
+      <bpmn:incoming>F_16</bpmn:incoming>
+      <bpmn:outgoing>F_17</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="A_05">
+        <bpmn:targetRef>DOR_vedom</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:task id="T_jour" name="Заполнить журнал учёта учебных занятий">
+      <bpmn:documentation>Инструктор заполняет журнал учёта учебных занятий и передаёт ведомость результатов методисту.</bpmn:documentation>
+      <bpmn:incoming>F_22</bpmn:incoming>
+      <bpmn:outgoing>F_18</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="A_07">
+        <bpmn:targetRef>DOR_log</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:task id="T_doc" name="Внести результаты в учебную документацию">
+      <bpmn:incoming>F_18</bpmn:incoming>
+      <bpmn:outgoing>F_19</bpmn:outgoing>
+      <bpmn:property id="Prop_A_06" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="A_06">
+        <bpmn:sourceRef>DOR_vedom</bpmn:sourceRef>
+        <bpmn:targetRef>Prop_A_06</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+    </bpmn:task>
+    <bpmn:endEvent id="End_ok" name="Оценки выставлены, результаты внесены в учебную документацию">
+      <bpmn:incoming>F_19</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:dataObjectReference id="DOR_list" name="Список учебной группы с допусками" dataObjectRef="DO_DOR_list" />
+    <bpmn:dataObject id="DO_DOR_list" />
+    <bpmn:dataObjectReference id="DOR_brief" name="Журнал инструктажей" dataObjectRef="DO_DOR_brief" />
+    <bpmn:dataObject id="DO_DOR_brief" />
+    <bpmn:dataObjectReference id="DOR_scen" name="Учебная задача (сценарий)" dataObjectRef="DO_DOR_scen" />
+    <bpmn:dataObject id="DO_DOR_scen" />
+    <bpmn:dataObjectReference id="DOR_prot" name="Протокол подхода" dataObjectRef="DO_DOR_prot" />
+    <bpmn:dataObject id="DO_DOR_prot" />
+    <bpmn:dataObjectReference id="DOR_log" name="Журнал учёта учебных занятий" dataObjectRef="DO_DOR_log" />
+    <bpmn:dataObject id="DO_DOR_log" />
+    <bpmn:exclusiveGateway id="GW_merge_run" gatewayDirection="Converging">
+      <bpmn:incoming>F_15</bpmn:incoming>
+      <bpmn:incoming>F_07</bpmn:incoming>
+      <bpmn:outgoing>F_20</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="GW_merge_debrief" gatewayDirection="Converging">
+      <bpmn:incoming>F_12</bpmn:incoming>
+      <bpmn:incoming>F_11</bpmn:incoming>
+      <bpmn:outgoing>F_21</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_prepare" name="Подготовить участок и проверить оборудование">
+      <bpmn:documentation>Техник готовит учебный участок, размещает оборудование и имитаторы, проверяет исправность инструмента и средств индивидуальной защиты.</bpmn:documentation>
+      <bpmn:incoming>F_00</bpmn:incoming>
+      <bpmn:outgoing>F_01</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="T_reset_final" name="Привести участок в исходное состояние">
+      <bpmn:documentation>После выставления оценки техник приводит участок в исходное состояние для следующего подхода.</bpmn:documentation>
+      <bpmn:incoming>F_17</bpmn:incoming>
+      <bpmn:outgoing>F_22</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="F_00" sourceRef="Start_1" targetRef="T_prepare" />
+    <bpmn:sequenceFlow id="F_01" sourceRef="T_prepare" targetRef="T_check" />
+    <bpmn:sequenceFlow id="F_02" sourceRef="T_check" targetRef="GW_dop" />
+    <bpmn:sequenceFlow id="F_03" name="да" sourceRef="GW_dop" targetRef="T_instr" />
+    <bpmn:sequenceFlow id="F_04" name="нет" sourceRef="GW_dop" targetRef="T_off" />
+    <bpmn:sequenceFlow id="F_05" sourceRef="T_off" targetRef="End_off" />
+    <bpmn:sequenceFlow id="F_06" sourceRef="T_instr" targetRef="T_task" />
+    <bpmn:sequenceFlow id="F_07" sourceRef="T_task" targetRef="GW_merge_run" />
+    <bpmn:sequenceFlow id="F_20" sourceRef="GW_merge_run" targetRef="T_run" />
+    <bpmn:sequenceFlow id="F_08" sourceRef="T_run" targetRef="T_time" />
+    <bpmn:sequenceFlow id="F_09" sourceRef="T_time" targetRef="GW_safe" />
+    <bpmn:sequenceFlow id="F_10" name="да" sourceRef="GW_safe" targetRef="T_stop" />
+    <bpmn:sequenceFlow id="F_11" sourceRef="T_stop" targetRef="GW_merge_debrief" />
+    <bpmn:sequenceFlow id="F_12" name="нет" sourceRef="GW_safe" targetRef="GW_merge_debrief" />
+    <bpmn:sequenceFlow id="F_21" sourceRef="GW_merge_debrief" targetRef="T_debr" />
+    <bpmn:sequenceFlow id="F_13" sourceRef="T_debr" targetRef="GW_norm" />
+    <bpmn:sequenceFlow id="F_14" name="да" sourceRef="GW_norm" targetRef="T_reset" />
+    <bpmn:sequenceFlow id="F_15" sourceRef="T_reset" targetRef="GW_merge_run" />
+    <bpmn:sequenceFlow id="F_16" name="нет" sourceRef="GW_norm" targetRef="T_mark" />
+    <bpmn:sequenceFlow id="F_17" sourceRef="T_mark" targetRef="T_reset_final" />
+    <bpmn:sequenceFlow id="F_22" sourceRef="T_reset_final" targetRef="T_jour" />
+    <bpmn:sequenceFlow id="F_18" sourceRef="T_jour" targetRef="T_doc" />
+    <bpmn:sequenceFlow id="F_19" sourceRef="T_doc" targetRef="End_ok" />
+    <bpmn:endEvent id="End_off" name="Обучаемый не допущен к занятию">
+      <bpmn:incoming>F_05</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="T_off" name="Отстранить обучаемого от занятия">
+      <bpmn:incoming>F_04</bpmn:incoming>
+      <bpmn:outgoing>F_05</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:dataObjectReference id="DOR_vedom" name="Ведомость результатов" dataObjectRef="DO_DOR_vedom" />
+    <bpmn:dataObject id="DO_DOR_vedom" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_1">
+      <bpmndi:BPMNShape id="Participant_1_di" bpmnElement="Participant_1" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="2320" height="900" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_meth_di" bpmnElement="Lane_meth" isHorizontal="true">
+        <dc:Bounds x="190" y="780" width="2290" height="200" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_tech_di" bpmnElement="Lane_tech" isHorizontal="true">
+        <dc:Bounds x="190" y="560" width="2290" height="220" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_train_di" bpmnElement="Lane_train" isHorizontal="true">
+        <dc:Bounds x="190" y="380" width="2290" height="180" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_instr_di" bpmnElement="Lane_instr" isHorizontal="true">
+        <dc:Bounds x="190" y="80" width="2290" height="300" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_1_di" bpmnElement="Start_1">
+        <dc:Bounds x="260" y="637" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="235" y="687" width="90" height="48" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_check_di" bpmnElement="T_check">
+        <dc:Bounds x="400" y="140" width="140" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_dop_di" bpmnElement="GW_dop" isMarkerVisible="true">
+        <dc:Bounds x="600" y="160" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="588" y="128" width="74" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_instr_di" bpmnElement="T_instr">
+        <dc:Bounds x="700" y="140" width="140" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_task_di" bpmnElement="T_task">
+        <dc:Bounds x="900" y="140" width="140" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_run_di" bpmnElement="T_run">
+        <dc:Bounds x="1080" y="430" width="140" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_time_di" bpmnElement="T_time">
+        <dc:Bounds x="1150" y="140" width="140" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_safe_di" bpmnElement="GW_safe" isMarkerVisible="true">
+        <dc:Bounds x="1350" y="160" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1339" y="112" width="72" height="36" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_stop_di" bpmnElement="T_stop">
+        <dc:Bounds x="1330" y="280" width="140" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_debr_di" bpmnElement="T_debr">
+        <dc:Bounds x="1620" y="140" width="140" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_norm_di" bpmnElement="GW_norm" isMarkerVisible="true">
+        <dc:Bounds x="1820" y="160" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1818" y="112" width="54" height="36" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_reset_di" bpmnElement="T_reset">
+        <dc:Bounds x="1740" y="610" width="140" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_mark_di" bpmnElement="T_mark">
+        <dc:Bounds x="1950" y="140" width="140" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_jour_di" bpmnElement="T_jour">
+        <dc:Bounds x="2200" y="140" width="140" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_doc_di" bpmnElement="T_doc">
+        <dc:Bounds x="2200" y="830" width="140" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_ok_di" bpmnElement="End_ok">
+        <dc:Bounds x="2390" y="857" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2373" y="900" width="73" height="72" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DOR_list_di" bpmnElement="DOR_list">
+        <dc:Bounds x="350" y="430" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="310" y="485" width="116" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DOR_brief_di" bpmnElement="DOR_brief">
+        <dc:Bounds x="850" y="430" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="810" y="485" width="116" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DOR_scen_di" bpmnElement="DOR_scen">
+        <dc:Bounds x="900" y="285" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="860" y="340" width="116" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DOR_prot_di" bpmnElement="DOR_prot">
+        <dc:Bounds x="1160" y="285" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1120" y="340" width="116" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DOR_log_di" bpmnElement="DOR_log">
+        <dc:Bounds x="2350" y="285" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2310" y="340" width="116" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_merge_run_di" bpmnElement="GW_merge_run" isMarkerVisible="true">
+        <dc:Bounds x="950" y="450" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_merge_debrief_di" bpmnElement="GW_merge_debrief" isMarkerVisible="true">
+        <dc:Bounds x="1510" y="160" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_prepare_di" bpmnElement="T_prepare">
+        <dc:Bounds x="400" y="610" width="140" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_reset_final_di" bpmnElement="T_reset_final">
+        <dc:Bounds x="1990" y="610" width="140" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_off_di" bpmnElement="End_off">
+        <dc:Bounds x="760" y="292" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="742" y="335" width="75" height="36" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_off_di" bpmnElement="T_off">
+        <dc:Bounds x="570" y="265" width="140" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DOR_vedom_di" bpmnElement="DOR_vedom">
+        <dc:Bounds x="1962" y="285" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1892" y="298" width="60" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="F_00_di" bpmnElement="F_00">
+        <di:waypoint x="296" y="655" />
+        <di:waypoint x="400" y="655" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_01_di" bpmnElement="F_01">
+        <di:waypoint x="470" y="610" />
+        <di:waypoint x="470" y="230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_02_di" bpmnElement="F_02">
+        <di:waypoint x="540" y="185" />
+        <di:waypoint x="600" y="185" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_03_di" bpmnElement="F_03">
+        <di:waypoint x="650" y="185" />
+        <di:waypoint x="700" y="185" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="650" y="160" width="40" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_04_di" bpmnElement="F_04">
+        <di:waypoint x="625" y="210" />
+        <di:waypoint x="625" y="265" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="642" y="230" width="17" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_05_di" bpmnElement="F_05">
+        <di:waypoint x="710" y="310" />
+        <di:waypoint x="760" y="310" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_06_di" bpmnElement="F_06">
+        <di:waypoint x="840" y="185" />
+        <di:waypoint x="900" y="185" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_07_di" bpmnElement="F_07">
+        <di:waypoint x="975" y="230" />
+        <di:waypoint x="975" y="450" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_20_di" bpmnElement="F_20">
+        <di:waypoint x="1000" y="475" />
+        <di:waypoint x="1080" y="475" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_08_di" bpmnElement="F_08">
+        <di:waypoint x="1220" y="475" />
+        <di:waypoint x="1260" y="475" />
+        <di:waypoint x="1260" y="230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_09_di" bpmnElement="F_09">
+        <di:waypoint x="1290" y="185" />
+        <di:waypoint x="1350" y="185" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_10_di" bpmnElement="F_10">
+        <di:waypoint x="1375" y="210" />
+        <di:waypoint x="1375" y="280" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1380" y="237" width="40" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_11_di" bpmnElement="F_11">
+        <di:waypoint x="1470" y="325" />
+        <di:waypoint x="1535" y="325" />
+        <di:waypoint x="1535" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_12_di" bpmnElement="F_12">
+        <di:waypoint x="1400" y="185" />
+        <di:waypoint x="1510" y="185" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1435" y="160" width="40" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_21_di" bpmnElement="F_21">
+        <di:waypoint x="1560" y="185" />
+        <di:waypoint x="1620" y="185" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_13_di" bpmnElement="F_13">
+        <di:waypoint x="1760" y="185" />
+        <di:waypoint x="1820" y="185" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_14_di" bpmnElement="F_14">
+        <di:waypoint x="1845" y="210" />
+        <di:waypoint x="1845" y="610" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1850" y="400" width="40" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_15_di" bpmnElement="F_15">
+        <di:waypoint x="1740" y="655" />
+        <di:waypoint x="975" y="655" />
+        <di:waypoint x="975" y="500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_16_di" bpmnElement="F_16">
+        <di:waypoint x="1870" y="185" />
+        <di:waypoint x="1950" y="185" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1890" y="160" width="40" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_17_di" bpmnElement="F_17">
+        <di:waypoint x="2050" y="230" />
+        <di:waypoint x="2050" y="610" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_22_di" bpmnElement="F_22">
+        <di:waypoint x="2130" y="655" />
+        <di:waypoint x="2270" y="655" />
+        <di:waypoint x="2270" y="230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_18_di" bpmnElement="F_18">
+        <di:waypoint x="2340" y="185" />
+        <di:waypoint x="2435" y="185" />
+        <di:waypoint x="2435" y="815" />
+        <di:waypoint x="2270" y="815" />
+        <di:waypoint x="2270" y="830" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_19_di" bpmnElement="F_19">
+        <di:waypoint x="2340" y="875" />
+        <di:waypoint x="2390" y="875" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A_01_di" bpmnElement="A_01">
+        <di:waypoint x="368" y="430" />
+        <di:waypoint x="410" y="230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A_02_di" bpmnElement="A_02">
+        <di:waypoint x="825" y="230" />
+        <di:waypoint x="868" y="250" />
+        <di:waypoint x="868" y="430" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A_03_di" bpmnElement="A_03">
+        <di:waypoint x="918" y="230" />
+        <di:waypoint x="918" y="285" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A_04_di" bpmnElement="A_04">
+        <di:waypoint x="1178" y="230" />
+        <di:waypoint x="1178" y="285" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A_05_di" bpmnElement="A_05">
+        <di:waypoint x="1981" y="230" />
+        <di:waypoint x="1980" y="285" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A_07_di" bpmnElement="A_07">
+        <di:waypoint x="2340" y="200" />
+        <di:waypoint x="2368" y="200" />
+        <di:waypoint x="2368" y="285" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A_06_di" bpmnElement="A_06">
+        <di:waypoint x="1980" y="335" />
+        <di:waypoint x="1980" y="880" />
+        <di:waypoint x="2200" y="876" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
