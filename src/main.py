@@ -147,7 +147,7 @@ def register_run(data):
 
     run_date = datetime.date.today().isoformat()
     run_id = grading.save_run_result(trainee_id, scenario['scenario_id'],
-                                     run_date, spent_time_s, air_left_s, mark)
+                                     run_date, spent_time_s, mark, errors)
     print('Результат внесён в учебную документацию, номер прогона %d.' % run_id)
 
 
@@ -157,6 +157,7 @@ def show_runs(data):
         print('\nЖурнал пуст.')
         return
     print('\n%-4s %-20s %-36s %-12s %-8s %s' % ('№', 'Обучаемый', 'Сценарий', 'Дата', 'Время', 'Оценка'))
+    violations = storage.read_table('run_violations.csv')
     for run in runs:
         trainee = storage.find_row(data['trainees'], 'trainee_id', run['trainee_id'])
         scenario = storage.find_row(data['scenarios'], 'scenario_id', run['scenario_id'])
@@ -165,6 +166,9 @@ def show_runs(data):
                  trainee['name'] if trainee else '-',
                  scenario['name'] if scenario else '-',
                  run['run_date'], run['spent_time_s'], run['mark']))
+        for violation in violations:
+            if violation['run_id'] == run['run_id']:
+                print('  шаг %d: %s' % (violation['step_number'], violation['description']))
 
 
 def main():

@@ -48,12 +48,16 @@ python3.12 main.py
 | `scenarios.csv` | Сценарий | `scenario_id`, `name`, `victim_room_id`, `fire_room_id`, `smoke_step_s`, `air_reserve_s` |
 | `groups.csv` | Учебная группа | `group_id`, `code`, `course` |
 | `trainees.csv` | Обучаемый | `trainee_id`, `group_id`, `name`, `admission_date` |
-| `runs.csv` | Прогон | `run_id`, `trainee_id`, `scenario_id`, `run_date`, `spent_time_s`, `air_left_s`, `mark` |
+| `runs.csv` | Прогон | `run_id`, `trainee_id`, `scenario_id`, `run_date`, `spent_time_s`, `mark` |
+| `run_violations.csv` | Нарушение прогона | `violation_id`, `run_id`, `step_number`, `description` |
 
 Объект сценария определяется через помещение пострадавшего; помещения
 пострадавшего и очага должны принадлежать одному объекту.
 
-Результаты прогонов дописываются в `runs.csv`, остальные файлы только читаются.
+Результаты дописываются в `runs.csv`, нарушения с номером шага – в
+`run_violations.csv`. Остаток воздуха вычисляется при выводе как
+`max(0, air_reserve_s - spent_time_s)` и отдельно не хранится.
+Остальные файлы только читаются.
 
 ## Пример входных данных
 

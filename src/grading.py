@@ -1,7 +1,7 @@
 import storage
 
 RUN_FIELDS = ('run_id', 'trainee_id', 'scenario_id', 'run_date',
-              'spent_time_s', 'air_left_s', 'mark')
+              'spent_time_s', 'mark')
 
 
 def track_run_step(graph, blocked_at, air_reserve_s, current_room_id, next_room_id, elapsed_s):
@@ -54,7 +54,7 @@ def grade_run(spent_time_s, reference_time_s, air_reserve_s, errors):
     return 2
 
 
-def save_run_result(trainee_id, scenario_id, run_date, spent_time_s, air_left_s, mark):
+def save_run_result(trainee_id, scenario_id, run_date, spent_time_s, mark, errors):
     runs = storage.read_table('runs.csv')
     row = {
         'run_id': storage.next_id(runs, 'run_id'),
@@ -62,8 +62,20 @@ def save_run_result(trainee_id, scenario_id, run_date, spent_time_s, air_left_s,
         'scenario_id': scenario_id,
         'run_date': run_date,
         'spent_time_s': spent_time_s,
-        'air_left_s': air_left_s,
         'mark': mark,
     }
     storage.append_row('runs.csv', RUN_FIELDS, row)
+    violations = storage.read_table('run_violations.csv')
+    violation_id = storage.next_id(violations, 'violation_id')
+    for text in errors:
+        step_text, description = text.split(': ', 1)
+        violation = {
+            'violation_id': violation_id,
+            'run_id': row['run_id'],
+            'step_number': int(step_text.split()[1]),
+            'description': description,
+        }
+        storage.append_row('run_violations.csv',
+                           ('violation_id', 'run_id', 'step_number', 'description'), violation)
+        violation_id += 1
     return row['run_id']

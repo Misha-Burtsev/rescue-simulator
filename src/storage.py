@@ -9,7 +9,7 @@ INT_FIELDS = frozenset({
     'passage_id', 'room_id_1', 'room_id_2', 'travel_time_s',
     'scenario_id', 'victim_room_id', 'fire_room_id', 'smoke_step_s',
     'air_reserve_s', 'group_id', 'course', 'trainee_id',
-    'run_id', 'spent_time_s', 'air_left_s', 'mark',
+    'run_id', 'spent_time_s', 'mark', 'violation_id', 'step_number',
 })
 
 
