@@ -1,0 +1,534 @@
+<mxfile host="app.diagrams.net" pages="4">
+  <diagram name="Среда и алгоритмы" id="9N158KHiTYfF8BDTGQfu">
+    <mxGraphModel dx="1487" dy="1086" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="980" pageHeight="986" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="TrainingObject" parent="1" style="group;html=0;" value="" vertex="1">
+          <mxGeometry height="167" width="350" x="30" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="TrainingObject_header" parent="TrainingObject" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;fillColor=#E8EDF2;align=center;fontStyle=1;" value="TrainingObject" vertex="1">
+          <mxGeometry height="38" width="350" as="geometry" />
+        </mxCell>
+        <mxCell id="TrainingObject_fields" parent="TrainingObject" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;" value="- id: int&#xa;- name: String&#xa;- address: String&#xa;- floors: int" vertex="1">
+          <mxGeometry height="96" width="350" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="TrainingObject_methods" parent="TrainingObject" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;" value="+ getId(): int" vertex="1">
+          <mxGeometry height="33" width="350" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="Room" parent="1" style="group;html=0;" value="" vertex="1">
+          <mxGeometry height="188" width="350" x="30" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="Room_header" parent="Room" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;fillColor=#E8EDF2;align=center;fontStyle=1;" value="Room" vertex="1">
+          <mxGeometry height="38" width="350" as="geometry" />
+        </mxCell>
+        <mxCell id="Room_fields" parent="Room" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;" value="- id: int&#xa;- object: TrainingObject&#xa;- name: String&#xa;- floor: int&#xa;- entrance: boolean" vertex="1">
+          <mxGeometry height="117" width="350" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="Room_methods" parent="Room" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;" value="+ getId(): int" vertex="1">
+          <mxGeometry height="33" width="350" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="Passage" parent="1" style="group;html=0;" value="" vertex="1">
+          <mxGeometry height="167" width="350" x="30" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="Passage_header" parent="Passage" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;fillColor=#E8EDF2;align=center;fontStyle=1;" value="Passage" vertex="1">
+          <mxGeometry height="38" width="350" as="geometry" />
+        </mxCell>
+        <mxCell id="Passage_fields" parent="Passage" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;" value="- id: int&#xa;- first: Room&#xa;- second: Room&#xa;- travelTimeS: int" vertex="1">
+          <mxGeometry height="96" width="350" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="Passage_methods" parent="Passage" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;" value="+ getId(): int" vertex="1">
+          <mxGeometry height="33" width="350" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="Scenario" parent="1" style="group;html=0;" value="" vertex="1">
+          <mxGeometry height="251" width="440" x="500" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Scenario_header" parent="Scenario" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;fillColor=#E8EDF2;align=center;fontStyle=1;" value="Scenario" vertex="1">
+          <mxGeometry height="38" width="440" as="geometry" />
+        </mxCell>
+        <mxCell id="Scenario_fields" parent="Scenario" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;" value="- id: int&#xa;- name: String&#xa;- victimRoom: Room&#xa;- fireRoom: Room&#xa;- smokeStepS: int&#xa;- airReserveS: int" vertex="1">
+          <mxGeometry height="138" width="440" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="Scenario_methods" parent="Scenario" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;" value="+ simulateSmoke(graph: TrainingGraph): SmokeSimulation&#xa;+ planReferenceRoute(graph: TrainingGraph, blockedAt:&#xa;Map&lt;Integer,Integer&gt;): RoutePlan" vertex="1">
+          <mxGeometry height="75" width="440" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="TrainingGraph" parent="1" style="group;html=0;" value="" vertex="1">
+          <mxGeometry height="230" width="440" x="500" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="TrainingGraph_header" parent="TrainingGraph" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;fillColor=#E8EDF2;align=center;fontStyle=1;" value="TrainingGraph" vertex="1">
+          <mxGeometry height="38" width="440" as="geometry" />
+        </mxCell>
+        <mxCell id="TrainingGraph_fields" parent="TrainingGraph" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;" value="- rooms: Map&lt;Integer, Room&gt;&#xa;- adjacency: Map&lt;Integer, List&lt;Passage&gt;&gt;" vertex="1">
+          <mxGeometry height="54" width="440" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="TrainingGraph_methods" parent="TrainingGraph" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;" value="+ getRooms(): Collection&lt;Room&gt;&#xa;+ getRoom(id: int): Room&#xa;+ getPassages(roomId: int): List&lt;Passage&gt;&#xa;+ neighbour(passage: Passage, roomId: int): int&#xa;+ entranceId(object: TrainingObject): int&#xa;+ travelTime(from: int, to: int): Integer" vertex="1">
+          <mxGeometry height="138" width="440" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="RoutePlan" parent="1" style="group;html=0;" value="" vertex="1">
+          <mxGeometry height="146" width="350" x="30" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="RoutePlan_header" parent="RoutePlan" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;fillColor=#E8EDF2;align=center;fontStyle=1;" value="RoutePlan" vertex="1">
+          <mxGeometry height="38" width="350" as="geometry" />
+        </mxCell>
+        <mxCell id="RoutePlan_fields" parent="RoutePlan" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;" value="- roomIds: List&lt;Integer&gt;&#xa;- timeS: int" vertex="1">
+          <mxGeometry height="54" width="350" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="RoutePlan_methods" parent="RoutePlan" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;" value="+ getRoomIds(): List&lt;Integer&gt;&#xa;+ getTimeS(): int" vertex="1">
+          <mxGeometry height="54" width="350" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="SmokeSimulation" parent="1" style="group;html=0;" value="" vertex="1">
+          <mxGeometry height="146" width="440" x="500" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="SmokeSimulation_header" parent="SmokeSimulation" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;fillColor=#E8EDF2;align=center;fontStyle=1;" value="SmokeSimulation" vertex="1">
+          <mxGeometry height="38" width="440" as="geometry" />
+        </mxCell>
+        <mxCell id="SmokeSimulation_fields" parent="SmokeSimulation" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;" value="- states: List&lt;Map&lt;Integer, Integer&gt;&gt;&#xa;- blockedAt: Map&lt;Integer, Integer&gt;" vertex="1">
+          <mxGeometry height="54" width="440" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="SmokeSimulation_methods" parent="SmokeSimulation" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;" value="+ getStates(): List&lt;Map&lt;Integer,Integer&gt;&gt;&#xa;+ getBlockedAt(): Map&lt;Integer,Integer&gt;" vertex="1">
+          <mxGeometry height="54" width="440" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" edge="1" parent="1" source="Room" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=14;endArrow=none;startArrow=none;exitX=0.5;exitY=0;entryX=0.5;entryY=1;exitPerimeter=0;entryPerimeter=0;" target="TrainingObject" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e0_m0" connectable="0" parent="e0" style="edgeLabel;html=0;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.85" y="-12" as="geometry">
+            <mxPoint x="3" y="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e0_m1" connectable="0" parent="e0" style="edgeLabel;html=0;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.85" y="-12" as="geometry">
+            <mxPoint x="-3" y="4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="Passage" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=14;endArrow=none;startArrow=none;exitX=0.28;exitY=0;entryX=0.28;entryY=1;exitPerimeter=0;entryPerimeter=0;" target="Room" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e1_m0" connectable="0" parent="e1" style="edgeLabel;html=0;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.85" y="-12" as="geometry">
+            <mxPoint x="6" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e1_m1" connectable="0" parent="e1" style="edgeLabel;html=0;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.85" y="-12" as="geometry">
+            <mxPoint x="-3" y="7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e1_role" connectable="0" parent="e1" style="edgeLabel;html=0;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;" value="first" vertex="1">
+          <mxGeometry relative="1" y="-10" as="geometry">
+            <mxPoint x="7" y="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="Passage" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=14;endArrow=none;startArrow=none;exitX=0.72;exitY=0;entryX=0.72;entryY=1;exitPerimeter=0;entryPerimeter=0;" target="Room" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2_m0" connectable="0" parent="e2" style="edgeLabel;html=0;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.85" y="-12" as="geometry">
+            <mxPoint x="6" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2_m1" connectable="0" parent="e2" style="edgeLabel;html=0;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.85" y="-12" as="geometry">
+            <mxPoint x="-3" y="7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2_role" connectable="0" parent="e2" style="edgeLabel;html=0;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;" value="second" vertex="1">
+          <mxGeometry relative="1" y="-10" as="geometry">
+            <mxPoint x="18" y="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="Scenario" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=14;endArrow=none;startArrow=none;exitX=0;exitY=0.28;entryX=1;entryY=0.2;exitPerimeter=0;entryPerimeter=0;" target="Room" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="420" y="90.28" />
+              <mxPoint x="420" y="292.6" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3_m0" connectable="0" parent="e3" style="edgeLabel;html=0;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.85" y="-12" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3_m1" connectable="0" parent="e3" style="edgeLabel;html=0;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.85" y="-12" as="geometry">
+            <mxPoint x="-2" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3_role" connectable="0" parent="e3" style="edgeLabel;html=0;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;" value="fireRoom" vertex="1">
+          <mxGeometry relative="1" y="-10" as="geometry">
+            <mxPoint x="50" y="-31" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="Scenario" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=14;endArrow=none;startArrow=none;exitX=0;exitY=0.65;entryX=1;entryY=0.48;exitPerimeter=0;entryPerimeter=0;" target="Room" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="460" y="183.15" />
+              <mxPoint x="460" y="345.24" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4_m0" connectable="0" parent="e4" style="edgeLabel;html=0;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.85" y="-12" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4_m1" connectable="0" parent="e4" style="edgeLabel;html=0;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.85" y="-12" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4_role" connectable="0" parent="e4" style="edgeLabel;html=0;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;" value="victimRoom" vertex="1">
+          <mxGeometry relative="1" y="-10" as="geometry">
+            <mxPoint x="50" y="46" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="TrainingGraph" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=14;endArrow=none;startArrow=none;exitX=0;exitY=0.25;entryX=1;entryY=0.82;exitPerimeter=0;entryPerimeter=0;" target="Room" value="">
+          <mxGeometry relative="1" x="-0.2376" as="geometry">
+            <Array as="points">
+              <mxPoint x="500" y="409.2" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5_m0" connectable="0" parent="e5" style="edgeLabel;html=0;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.85" y="-12" as="geometry">
+            <mxPoint x="-10" y="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5_m1" connectable="0" parent="e5" style="edgeLabel;html=0;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.6383" y="-12" as="geometry">
+            <mxPoint x="-2" y="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="TrainingGraph" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=14;endArrow=none;startArrow=none;exitX=0;exitY=0.78;entryX=1;entryY=0.3;exitPerimeter=0;entryPerimeter=0;" target="Passage" value="">
+          <mxGeometry relative="1" x="0.0086" as="geometry">
+            <Array as="points">
+              <mxPoint x="500" y="560.1" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6_m0" connectable="0" parent="e6" style="edgeLabel;html=0;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.6417" y="-12" as="geometry">
+            <mxPoint x="-5" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6_m1" connectable="0" parent="e6" style="edgeLabel;html=0;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.8049" y="-12" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Участники и результаты" id="Wnyeae_uBbtDISzZD4UW">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="980" pageHeight="942" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="StudyGroup" parent="1" style="group;html=0;" value="" vertex="1">
+          <mxGeometry height="146" width="350" x="30" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="StudyGroup_header" parent="StudyGroup" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;fillColor=#E8EDF2;align=center;fontStyle=1;" value="StudyGroup" vertex="1">
+          <mxGeometry height="38" width="350" as="geometry" />
+        </mxCell>
+        <mxCell id="StudyGroup_fields" parent="StudyGroup" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;" value="- id: int&#xa;- code: String&#xa;- course: int" vertex="1">
+          <mxGeometry height="75" width="350" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="StudyGroup_methods" parent="StudyGroup" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;" value="+ getId(): int" vertex="1">
+          <mxGeometry height="33" width="350" y="113" as="geometry" />
+        </mxCell>
+        <mxCell id="Trainee" parent="1" style="group;html=0;" value="" vertex="1">
+          <mxGeometry height="167" width="350" x="30" y="271" as="geometry" />
+        </mxCell>
+        <mxCell id="Trainee_header" parent="Trainee" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;fillColor=#E8EDF2;align=center;fontStyle=1;" value="Trainee" vertex="1">
+          <mxGeometry height="38" width="350" as="geometry" />
+        </mxCell>
+        <mxCell id="Trainee_fields" parent="Trainee" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;" value="- id: int&#xa;- group: StudyGroup&#xa;- name: String&#xa;- admissionDate: LocalDate" vertex="1">
+          <mxGeometry height="96" width="350" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="Trainee_methods" parent="Trainee" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;" value="+ getId(): int" vertex="1">
+          <mxGeometry height="33" width="350" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="Run" parent="1" style="group;html=0;" value="" vertex="1">
+          <mxGeometry height="398" width="440" x="500" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="Run_header" parent="Run" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;fillColor=#E8EDF2;align=center;fontStyle=1;" value="Run" vertex="1">
+          <mxGeometry height="38" width="440" as="geometry" />
+        </mxCell>
+        <mxCell id="Run_fields" parent="Run" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;" value="- id: int&#xa;- trainee: Trainee&#xa;- scenario: Scenario&#xa;- date: LocalDate&#xa;- spentTimeS: int&#xa;- mark: int&#xa;- violations: List&lt;RunViolation&gt;" vertex="1">
+          <mxGeometry height="159" width="440" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="Run_methods" parent="Run" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;" value="+ getAirLeftS(): int&#xa;+ getViolations(): List&lt;RunViolation&gt;&#xa;+ trackRunStep(graph: TrainingGraph, blockedAt:&#xa;Map&lt;Integer,Integer&gt;, current: int, next: int, stepNumber: int,&#xa;rules: List&lt;SafetyRule&gt;): void&#xa;+ trackRoute(graph: TrainingGraph, blockedAt:&#xa;Map&lt;Integer,Integer&gt;, route: List&lt;Integer&gt;, rules:&#xa;List&lt;SafetyRule&gt;): void&#xa;+ gradeRun(referenceTimeS: int): void" vertex="1">
+          <mxGeometry height="201" width="440" y="197" as="geometry" />
+        </mxCell>
+        <mxCell id="RunViolation" parent="1" style="group;html=0;" value="" vertex="1">
+          <mxGeometry height="167" width="440" x="500" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="RunViolation_header" parent="RunViolation" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;fillColor=#E8EDF2;align=center;fontStyle=1;" value="RunViolation" vertex="1">
+          <mxGeometry height="38" width="440" as="geometry" />
+        </mxCell>
+        <mxCell id="RunViolation_fields" parent="RunViolation" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;" value="- id: int&#xa;- runId: int&#xa;- stepNumber: int&#xa;- description: String" vertex="1">
+          <mxGeometry height="96" width="440" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="RunViolation_methods" parent="RunViolation" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;" value="+ getId(): int" vertex="1">
+          <mxGeometry height="33" width="440" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="Scenario" parent="1" style="group;html=0;" value="" vertex="1">
+          <mxGeometry height="272" width="350" x="30" y="471" as="geometry" />
+        </mxCell>
+        <mxCell id="Scenario_header" parent="Scenario" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;fillColor=#E8EDF2;align=center;fontStyle=1;" value="Scenario" vertex="1">
+          <mxGeometry height="38" width="350" as="geometry" />
+        </mxCell>
+        <mxCell id="Scenario_fields" parent="Scenario" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;" value="- id: int&#xa;- name: String&#xa;- victimRoom: Room&#xa;- fireRoom: Room&#xa;- smokeStepS: int&#xa;- airReserveS: int" vertex="1">
+          <mxGeometry height="138" width="350" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="Scenario_methods" parent="Scenario" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;" value="+ simulateSmoke(graph: TrainingGraph):&#xa;    SmokeSimulation&#xa;+ planReferenceRoute(graph: TrainingGraph,&#xa;blockedAt: Map&lt;Integer,Integer&gt;): RoutePlan" vertex="1">
+          <mxGeometry height="96" width="350" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" edge="1" parent="1" source="Trainee" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=14;endArrow=none;startArrow=none;exitX=0.5;exitY=0;entryX=0.5;entryY=1;exitPerimeter=0;entryPerimeter=0;" target="StudyGroup" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e0_m0" connectable="0" parent="e0" style="edgeLabel;html=0;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.85" y="-12" as="geometry">
+            <mxPoint x="3" y="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e0_m1" connectable="0" parent="e0" style="edgeLabel;html=0;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.85" y="-12" as="geometry">
+            <mxPoint x="-2" y="5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="Run" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=14;endArrow=none;startArrow=none;exitX=0;exitY=0.28;entryX=1;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" target="Trainee" value="">
+          <mxGeometry relative="1" x="0.2631" as="geometry">
+            <Array as="points">
+              <mxPoint x="430" y="151.4" />
+              <mxPoint x="430" y="360" />
+              <mxPoint x="380" y="360" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e1_m0" connectable="0" parent="e1" style="edgeLabel;html=0;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.8084" y="-12" as="geometry">
+            <mxPoint x="7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e1_m1" connectable="0" parent="e1" style="edgeLabel;html=0;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.849" y="-12" as="geometry">
+            <mxPoint x="-10" y="-3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="Run" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=14;endArrow=none;startArrow=none;exitX=0;exitY=0.7;entryX=1;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" target="Scenario" value="">
+          <mxGeometry relative="1" x="-0.001" as="geometry">
+            <Array as="points">
+              <mxPoint x="500" y="330" />
+              <mxPoint x="470" y="330" />
+              <mxPoint x="470" y="600" />
+              <mxPoint x="380" y="600" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2_m0" connectable="0" parent="e2" style="edgeLabel;html=0;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.7209" y="-12" as="geometry">
+            <mxPoint x="22" y="-33" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2_m1" connectable="0" parent="e2" style="edgeLabel;html=0;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.8511" y="-12" as="geometry">
+            <mxPoint x="-13" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="Run" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=14;endArrow=none;startArrow=none;startArrow=diamond;startFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="RunViolation" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3_m0" connectable="0" parent="e3" style="edgeLabel;html=0;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.85" y="-12" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3_m1" connectable="0" parent="e3" style="edgeLabel;html=0;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.85" y="-12" as="geometry">
+            <mxPoint x="-7" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Правила безопасности" id="OTYwJddSF8_qhh4GS90J">
+    <mxGraphModel dx="1398" dy="1021" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="980" pageHeight="707" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="SafetyRule" parent="1" style="group;html=0;" value="" vertex="1">
+          <mxGeometry height="136" width="470" x="250" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="SafetyRule_header" parent="SafetyRule" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;fillColor=#E8EDF2;align=center;fontStyle=1;" value="«interface»&#xa;SafetyRule" vertex="1">
+          <mxGeometry height="58" width="470" as="geometry" />
+        </mxCell>
+        <mxCell id="SafetyRule_fields" parent="SafetyRule" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;" value="" vertex="1">
+          <mxGeometry height="24" width="470" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="SafetyRule_methods" parent="SafetyRule" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;" value="+ check(roomId: int, elapsedS: int, airReserveS: int, blockedAt:&#xa;Map&lt;Integer,Integer&gt;): String" vertex="1">
+          <mxGeometry height="54" width="470" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="ThresholdRule" parent="1" style="group;html=0;" value="" vertex="1">
+          <mxGeometry height="188" width="470" x="250" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="ThresholdRule_header" parent="ThresholdRule" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;fillColor=#E8EDF2;align=center;fontStyle=3;" value="ThresholdRule" vertex="1">
+          <mxGeometry height="38" width="470" as="geometry" />
+        </mxCell>
+        <mxCell id="ThresholdRule_fields" parent="ThresholdRule" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;" value="- description: String" vertex="1">
+          <mxGeometry height="33" width="470" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="ThresholdRule_methods" parent="ThresholdRule" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;html=1;" value="&lt;div style=&quot;line-height:21px;&quot;&gt;+ check(roomId: int, elapsedS: int, airReserveS: int, blockedAt:&lt;br&gt;Map&amp;lt;Integer,Integer&amp;gt;): String&lt;br&gt;&lt;i&gt;# limit(roomId: int, airReserveS: int, blockedAt:&lt;/i&gt;&lt;br&gt;&lt;i&gt;Map&amp;lt;Integer,Integer&amp;gt;): Integer&lt;/i&gt;&lt;br&gt;&lt;i&gt;# exceeded(elapsedS: int, limit: int): boolean&lt;/i&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="117" width="470" y="71" as="geometry" />
+        </mxCell>
+        <mxCell id="SmokeRule" parent="1" style="group;html=0;" value="" vertex="1">
+          <mxGeometry height="137" width="440" x="25" y="458" as="geometry" />
+        </mxCell>
+        <mxCell id="SmokeRule_header" parent="SmokeRule" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;fillColor=#E8EDF2;align=center;fontStyle=1;" value="SmokeRule" vertex="1">
+          <mxGeometry height="38" width="440" as="geometry" />
+        </mxCell>
+        <mxCell id="SmokeRule_fields" parent="SmokeRule" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;" value="" vertex="1">
+          <mxGeometry height="24" width="440" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="SmokeRule_methods" parent="SmokeRule" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;" value="# limit(roomId: int, airReserveS: int, blockedAt:&#xa;Map&lt;Integer,Integer&gt;): Integer&#xa;# exceeded(elapsedS: int, limit: int): boolean" vertex="1">
+          <mxGeometry height="75" width="440" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="AirRule" parent="1" style="group;html=0;" value="" vertex="1">
+          <mxGeometry height="137" width="440" x="510" y="458" as="geometry" />
+        </mxCell>
+        <mxCell id="AirRule_header" parent="AirRule" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;fillColor=#E8EDF2;align=center;fontStyle=1;" value="AirRule" vertex="1">
+          <mxGeometry height="38" width="440" as="geometry" />
+        </mxCell>
+        <mxCell id="AirRule_fields" parent="AirRule" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;" value="" vertex="1">
+          <mxGeometry height="24" width="440" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="AirRule_methods" parent="AirRule" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;" value="# limit(roomId: int, airReserveS: int, blockedAt:&#xa;Map&lt;Integer,Integer&gt;): Integer&#xa;# exceeded(elapsedS: int, limit: int): boolean" vertex="1">
+          <mxGeometry height="75" width="440" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" edge="1" parent="1" source="ThresholdRule" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=14;endArrow=none;startArrow=none;endArrow=block;endFill=0;dashed=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;exitPerimeter=0;entryPerimeter=0;" target="SafetyRule" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="SmokeRule" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=14;endArrow=none;startArrow=none;endArrow=block;endFill=0;exitX=0.5;exitY=0;entryX=0.3;entryY=1;exitPerimeter=0;entryPerimeter=0;" target="ThresholdRule" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="245" y="430" />
+              <mxPoint x="391" y="430" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="AirRule" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=14;endArrow=none;startArrow=none;endArrow=block;endFill=0;exitX=0.5;exitY=0;entryX=0.7;entryY=1;exitPerimeter=0;entryPerimeter=0;" target="ThresholdRule" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="730" y="430" />
+              <mxPoint x="579" y="430" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Приложение и хранение" id="HHrXZhOuTQ1nR-G1dznA">
+    <mxGraphModel dx="1398" dy="1021" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="980" pageHeight="835" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="CsvStore" parent="1" style="group;html=0;" value="" vertex="1">
+          <mxGeometry height="440" width="450" x="30" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="CsvStore_header" parent="CsvStore" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;fillColor=#E8EDF2;align=center;fontStyle=1;" value="CsvStore" vertex="1">
+          <mxGeometry height="38" width="450" as="geometry" />
+        </mxCell>
+        <mxCell id="CsvStore_fields" parent="CsvStore" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;" value="- directory: Path&#xa;- objects: Map&lt;Integer, TrainingObject&gt;&#xa;- rooms: Map&lt;Integer, Room&gt;&#xa;- passages: List&lt;Passage&gt;&#xa;- groups: Map&lt;Integer, StudyGroup&gt;&#xa;- trainees: Map&lt;Integer, Trainee&gt;&#xa;- scenarios: Map&lt;Integer, Scenario&gt;&#xa;- runs: Map&lt;Integer, Run&gt;&#xa;- graph: TrainingGraph" vertex="1">
+          <mxGeometry height="201" width="450" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="CsvStore_methods" parent="CsvStore" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;" value="+ getGraph(): TrainingGraph&#xa;+ getScenarios(): Collection&lt;Scenario&gt;&#xa;+ getTrainees(): Collection&lt;Trainee&gt;&#xa;+ getRuns(): Collection&lt;Run&gt;&#xa;+ getPassageCount(): int&#xa;+ getScenario(id: int): Scenario&#xa;+ getTrainee(id: int): Trainee&#xa;+ nextRunId(): int&#xa;+ saveRunResult(run: Run): void" vertex="1">
+          <mxGeometry height="201" width="450" y="239" as="geometry" />
+        </mxCell>
+        <mxCell id="ConsoleApp" parent="1" style="group;html=0;" value="" vertex="1">
+          <mxGeometry height="209" width="350" x="600" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ConsoleApp_header" parent="ConsoleApp" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;fillColor=#E8EDF2;align=center;fontStyle=1;" value="ConsoleApp" vertex="1">
+          <mxGeometry height="38" width="350" as="geometry" />
+        </mxCell>
+        <mxCell id="ConsoleApp_fields" parent="ConsoleApp" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;" value="- store: CsvStore&#xa;- input: Scanner&#xa;- rules: List&lt;SafetyRule&gt;" vertex="1">
+          <mxGeometry height="75" width="350" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="ConsoleApp_methods" parent="ConsoleApp" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fillColor=#FFFFFF;strokeColor=#333333;align=left;verticalAlign=top;spacing=6;html=1;" value="&lt;div style=&quot;line-height:21px;&quot;&gt;&lt;u&gt;+ main(args: String[]): void&lt;/u&gt;&lt;br&gt;+ run(): void&lt;br&gt;+ parseRunRoute(text: String, start: int, target:&lt;br&gt;int): List&amp;lt;Integer&amp;gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="96" width="350" y="113" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" edge="1" parent="1" source="ConsoleApp" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=14;endArrow=none;startArrow=none;exitX=0;exitY=0.5;entryX=1;entryY=0.25;exitPerimeter=0;entryPerimeter=0;" target="CsvStore" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="600" y="150" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e0_m0" connectable="0" parent="e0" style="edgeLabel;html=0;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.85" y="-12" as="geometry">
+            <mxPoint x="-16" y="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e0_m1" connectable="0" parent="e0" style="edgeLabel;html=0;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.8486" y="-12" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pkg_app" parent="1" style="shape=folder;tabWidth=65;tabHeight=15;fontFamily=Arial;fontSize=16;fillColor=#FFFFFF;strokeColor=#333333;" value="app" vertex="1">
+          <mxGeometry height="60" width="170" x="30" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_io" parent="1" style="shape=folder;tabWidth=65;tabHeight=15;fontFamily=Arial;fontSize=16;fillColor=#FFFFFF;strokeColor=#333333;" value="io" vertex="1">
+          <mxGeometry height="60" width="170" x="330" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_model" parent="1" style="shape=folder;tabWidth=65;tabHeight=15;fontFamily=Arial;fontSize=16;fillColor=#FFFFFF;strokeColor=#333333;" value="model" vertex="1">
+          <mxGeometry height="60" width="170" x="630" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_rules" parent="1" style="shape=folder;tabWidth=65;tabHeight=15;fontFamily=Arial;fontSize=16;fillColor=#FFFFFF;strokeColor=#333333;" value="rules" vertex="1">
+          <mxGeometry height="60" width="170" x="630" y="755" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_appio" edge="1" parent="1" source="pkg_app" style="edgeStyle=segmentEdgeStyle;dashed=1;endArrow=open;endFill=0;html=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="pkg_io">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pkg_iomodel" edge="1" parent="1" source="pkg_io" style="edgeStyle=segmentEdgeStyle;dashed=1;endArrow=open;endFill=0;html=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="pkg_model">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pkg_appmodel" edge="1" parent="1" source="pkg_app" style="edgeStyle=segmentEdgeStyle;dashed=1;endArrow=open;endFill=0;html=0;exitX=0.5;exitY=0;entryX=0.5;entryY=0;" target="pkg_model">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="115" y="520" />
+              <mxPoint x="715" y="520" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pkg_apprules" edge="1" parent="1" source="pkg_app" style="edgeStyle=segmentEdgeStyle;dashed=1;endArrow=open;endFill=0;html=0;exitX=0.5;exitY=1;entryX=0;entryY=0.5;" target="pkg_rules">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="115" y="785" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pkg_modelrules" edge="1" parent="1" source="pkg_model" style="edgeStyle=segmentEdgeStyle;dashed=1;endArrow=open;endFill=0;html=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="pkg_rules">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

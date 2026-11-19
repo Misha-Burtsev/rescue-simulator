@@ -1,0 +1,3 @@
+scenario_id,name,victim_room_id,fire_room_id,smoke_step_s,air_reserve_s
+1,Поиск пострадавшего в венткамере,9,3,45,300
+2,Поиск пострадавшего в учебном классе,7,4,60,240
