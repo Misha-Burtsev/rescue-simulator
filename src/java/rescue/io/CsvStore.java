@@ -1,6 +1,7 @@
 package rescue.io;
 
 import java.io.IOException;
+import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.time.LocalDate;
@@ -82,13 +83,25 @@ public final class CsvStore {
             saved.add(copy);
             errors.append(csvLine(List.of(copy.getId(), copy.getRunId(), copy.getStepNumber(), copy.getDescription())));
         }
-        Files.writeString(directory.resolve("runs.csv"), csvLine(List.of(run.getId(), run.getTrainee().getId(),
-                run.getScenario().getId(), run.getDate(), run.getSpentTimeS(), run.getMark())),
-                StandardCharsets.UTF_8, StandardOpenOption.APPEND);
-        if (errors.length() > 0) Files.writeString(directory.resolve("run_violations.csv"), errors,
-                StandardCharsets.UTF_8, StandardOpenOption.APPEND);
+        appendRecords("runs.csv", csvLine(List.of(run.getId(), run.getTrainee().getId(),
+                run.getScenario().getId(), run.getDate(), run.getSpentTimeS(), run.getMark())));
+        if (errors.length() > 0) appendRecords("run_violations.csv", errors.toString());
         runs.put(run.getId(), new Run(run.getId(), run.getTrainee(), run.getScenario(), run.getDate(),
                 run.getSpentTimeS(), run.getMark(), saved));
+    }
+    private void appendRecords(String name, String records) throws IOException {
+        Path path = directory.resolve(name);
+        try (var file = Files.newByteChannel(path)) {
+            long length = file.size();
+            if (length > 0) {
+                ByteBuffer last = ByteBuffer.allocate(1);
+                file.position(length - 1);
+                if (file.read(last) == 1 && last.get(0) != '\n' && last.get(0) != '\r') {
+                    records = "\n" + records;
+                }
+            }
+        }
+        Files.writeString(path, records, StandardCharsets.UTF_8, StandardOpenOption.APPEND);
     }
     private int number(Map<String, String> row, String key) { return Integer.parseInt(row.get(key)); }
     private <T> T require(Map<Integer, T> values, int id) {

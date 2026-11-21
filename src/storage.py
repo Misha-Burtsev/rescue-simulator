@@ -1,4 +1,5 @@
 import csv
+import io
 import os
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data')
@@ -27,8 +28,15 @@ def read_table(file_name):
 
 def append_row(file_name, fields, row):
     path = os.path.join(DATA_DIR, file_name)
-    with open(path, 'a', encoding='utf-8', newline='') as f:
-        csv.DictWriter(f, fieldnames=fields).writerow(row)
+    record = io.StringIO()
+    csv.DictWriter(record, fieldnames=fields).writerow(row)
+    with open(path, 'a+b') as f:
+        separator = ''
+        if f.seek(0, os.SEEK_END) > 0:
+            f.seek(-1, os.SEEK_END)
+            if f.read(1) not in (b'\n', b'\r'):
+                separator = '\r\n'
+        f.write((separator + record.getvalue()).encode('utf-8'))
 
 
 def next_id(rows, key):
