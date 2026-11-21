@@ -53,6 +53,7 @@ public final class Scenario {
 
     public RoutePlan planReferenceRoute(TrainingGraph graph, Map<Integer, Integer> blockedAt) {
         int start = graph.entranceId(victimRoom.getObject());
+        if (blockedAt.containsKey(start) && blockedAt.get(start) <= 0) return null;
         int target = victimRoom.getId();
         Map<Integer, Integer> bestTime = new HashMap<>();
         Map<Integer, Integer> previous = new HashMap<>();

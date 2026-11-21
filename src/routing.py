@@ -2,6 +2,9 @@ import heapq
 
 
 def plan_reference_route(graph, start_room_id, target_room_id, blocked_at, air_reserve_s):
+    if start_room_id in blocked_at and blocked_at[start_room_id] <= 0:
+        return None, None
+
     best_time = {start_room_id: 0}
     previous = {}
     visited = set()
