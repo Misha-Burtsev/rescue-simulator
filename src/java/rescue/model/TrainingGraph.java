@@ -29,9 +29,13 @@ public final class TrainingGraph {
                 .mapToInt(Room::getId).findFirst().orElseThrow(() -> new IllegalArgumentException("Вход не задан."));
     }
     public Integer travelTime(int from, int to) {
+        Integer shortest = null;
         for (Passage passage : adjacency.get(from)) {
-            if (neighbour(passage, from) == to) return passage.getTravelTimeS();
+            int time = passage.getTravelTimeS();
+            if (neighbour(passage, from) == to && (shortest == null || time < shortest)) {
+                shortest = time;
+            }
         }
-        return null;
+        return shortest;
     }
 }

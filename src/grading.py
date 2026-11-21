@@ -7,11 +7,10 @@ RUN_FIELDS = ('run_id', 'trainee_id', 'scenario_id', 'run_date',
 def track_run_step(graph, blocked_at, air_reserve_s, current_room_id, next_room_id, elapsed_s):
     errors = []
 
-    travel_time_s = None
-    for neighbour, passage_time_s in graph[current_room_id]:
-        if neighbour == next_room_id:
-            travel_time_s = passage_time_s
-            break
+    travel_time_s = min(
+        (time_s for neighbour, time_s in graph[current_room_id] if neighbour == next_room_id),
+        default=None,
+    )
 
     if travel_time_s is None:
         errors.append('переход между помещениями, не соединёнными проходом')
