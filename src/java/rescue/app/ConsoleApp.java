@@ -1,34 +1,56 @@
 package rescue.app;
 
-import java.io.IOException;
-import java.nio.file.Path;
+import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.*;
 import java.util.stream.Collectors;
+import org.postgresql.ds.PGSimpleDataSource;
 import rescue.model.*;
 import rescue.rules.*;
-import rescue.io.CsvStore;
+import rescue.io.PostgresStore;
 
 public final class ConsoleApp {
-    private final CsvStore store;
+    private final PostgresStore store;
     private final Scanner input;
     private final List<SafetyRule> rules = List.of(new SmokeRule(), new AirRule());
 
-    public ConsoleApp(CsvStore store, Scanner input) { this.store = store; this.input = input; }
+    public ConsoleApp(PostgresStore store, Scanner input) { this.store = store; this.input = input; }
     public static void main(String[] args) {
-        Path data = args.length == 0 ? Path.of("data") : Path.of(args[0]);
-        try { new ConsoleApp(new CsvStore(data), new Scanner(System.in)).run(); }
-        catch (NoSuchElementException e) { System.out.println("Ввод закончился, работа завершена."); }
-        catch (IOException | IllegalArgumentException | ArithmeticException e) {
-            System.err.println("Ошибка: " + e.getMessage()); System.exit(1);
+        try (Scanner input = new Scanner(System.in)) {
+            PGSimpleDataSource dataSource = new PGSimpleDataSource();
+            dataSource.setURL(environment("RESCUE_DB_URL"));
+            dataSource.setUser(environment("RESCUE_DB_USER"));
+            dataSource.setPassword(environment("RESCUE_DB_PASSWORD"));
+            new ConsoleApp(new PostgresStore(dataSource), input).run();
+        } catch (NoSuchElementException e) {
+            System.out.println("Ввод закончился, работа завершена.");
+        } catch (SQLException e) {
+            System.err.println("Ошибка работы с PostgreSQL: " + e.getMessage());
+            System.exit(1);
+        } catch (IllegalArgumentException | ArithmeticException e) {
+            System.err.println("Ошибка: " + e.getMessage());
+            System.exit(1);
         }
     }
-    public void run() throws IOException {
+    private static String environment(String name) {
+        String value = System.getenv(name);
+        if (value == null || value.isBlank()) throw new IllegalArgumentException("Задайте переменную " + name + ".");
+        return value;
+    }
+    public void run() throws SQLException {
         while (true) {
             System.out.println("\n=== Тренажёр подготовки спасателей ===");
             System.out.println("  1 – помещения объекта\n  2 – расчёт задымления по сценарию\n  3 – объявить учебную задачу (эталонный маршрут)\n  4 – зачесть прогон обучаемого\n  5 – журнал прогонов\n  0 – выход");
             int choice = askInt("Выбор: ", Set.of(0, 1, 2, 3, 4, 5));
             if (choice == 0) { System.out.println("Завершение работы."); return; }
+            if (choice >= 2 && choice <= 4 && store.getScenarios().isEmpty()) {
+                System.out.println("Сценариев нет.");
+                continue;
+            }
+            if (choice == 4 && store.getTrainees().isEmpty()) {
+                System.out.println("Обучаемых нет.");
+                continue;
+            }
             switch (choice) {
                 case 1: showRooms(); break;
                 case 2: showSmoke(); break;
@@ -106,7 +128,7 @@ public final class ConsoleApp {
         if (route.get(route.size() - 1) != target) throw new IllegalArgumentException("Маршрут должен заканчиваться в помещении пострадавшего.");
         return route;
     }
-    private void registerRun() throws IOException {
+    private void registerRun() throws SQLException {
         Scenario scenario = chooseScenario();
         SmokeSimulation smoke = scenario.simulateSmoke(store.getGraph());
         RoutePlan plan = scenario.planReferenceRoute(store.getGraph(), smoke.getBlockedAt());
@@ -120,7 +142,7 @@ public final class ConsoleApp {
         List<Integer> route;
         try { route = parseRunRoute(askLine("Маршрут: "), plan.getRoomIds().get(0), scenario.getVictimRoom().getId()); }
         catch (IllegalArgumentException e) { System.out.println("  " + e.getMessage() + " Прогон не сохранён."); return; }
-        Run run = new Run(store.nextRunId(), trainee, scenario, LocalDate.now(), 0, 0, List.of());
+        Run run = new Run(0, trainee, scenario, LocalDate.now(), 0, 0, List.of());
         run.trackRoute(store.getGraph(), smoke.getBlockedAt(), route, rules);
         run.gradeRun(plan.getTimeS());
         System.out.printf("%nЗатраченное время: %d c (эталон %d c)%n", run.getSpentTimeS(), plan.getTimeS());
@@ -131,13 +153,14 @@ public final class ConsoleApp {
             for (RunViolation v : run.getViolations()) System.out.printf("  - шаг %d: %s%n", v.getStepNumber(), v.getDescription());
         }
         System.out.println("Оценка: " + run.getMark());
-        store.saveRunResult(run);
-        System.out.println("Результат внесён в учебную документацию, номер прогона " + run.getId() + ".");
+        int runId = store.saveRunResult(run);
+        System.out.println("Результат внесён в учебную документацию, номер прогона " + runId + ".");
     }
-    private void showRuns() {
-        if (store.getRuns().isEmpty()) { System.out.println("\nЖурнал пуст."); return; }
+    private void showRuns() throws SQLException {
+        List<Run> runs = store.getRuns();
+        if (runs.isEmpty()) { System.out.println("\nЖурнал пуст."); return; }
         System.out.printf("%n%-4s %-20s %-36s %-12s %-8s %s%n", "№", "Обучаемый", "Сценарий", "Дата", "Время", "Оценка");
-        for (Run run : store.getRuns()) {
+        for (Run run : runs) {
             System.out.printf("%-4d %-20s %-36s %-12s %-8d %d%n", run.getId(), run.getTrainee().getName(),
                     run.getScenario().getName(), run.getDate(), run.getSpentTimeS(), run.getMark());
             for (RunViolation v : run.getViolations()) System.out.printf("  шаг %d: %s%n", v.getStepNumber(), v.getDescription());
