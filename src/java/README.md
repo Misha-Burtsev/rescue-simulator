@@ -51,3 +51,15 @@ psql -h localhost -U "$RESCUE_DB_USER" -d rescue_kt4 -v ON_ERROR_STOP=1 -f ../..
 На чистой базе журнал пуст до первого сохранения. Для повторной проверки
 используйте новую пустую базу, указав её имя в командах и `RESCUE_DB_URL`.
 После работы выполните `unset RESCUE_DB_PASSWORD PGPASSWORD`.
+
+## Тестирование
+
+Шаги, ожидаемые и фактические результаты приведены в [протоколе КТ4](../../tests/test_cases.md).
+Проверять записи в базе можно через `db/queries.sql` командой из контрольного прогона.
+
+После сборки регрессионный тест КТ3 можно запустить отдельно:
+
+```sh
+javac -encoding UTF-8 -cp target/classes -d target/test-classes tests/RegressionTest.java
+java -cp 'target/classes:target/test-classes' RegressionTest
+```
